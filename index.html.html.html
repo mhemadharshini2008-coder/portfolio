@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Hemadharshini | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--cream:#f7f1e8;
+--light:#fffdf9;
+--beige:#eadbc9;
+--brown:#4b3025;
+--coffee:#76513c;
+--tan:#a77b5b;
+--muted:#78685d;
+--border:#dfcbb7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--cream);color:var(--brown);font-family:"DM Sans",sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,90%);margin:auto}
+.section{padding:85px 0}
+.heading{text-align:center;margin-bottom:40px}
+.heading span{color:var(--tan);letter-spacing:3px;font-size:.8rem}
+.heading h2{font:600 2.6rem "Playfair Display",serif}
+.heading p{color:var(--muted)}
+header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(247,241,232,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+nav{min-height:75px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:700 1.5rem "Playfair Display",serif}
+.logo span{color:var(--tan)}
+.nav-links{display:flex;gap:18px;list-style:none}
+.nav-links a{color:var(--coffee);font-size:.86rem}
+.nav-links a:hover{color:var(--tan)}
+.menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--brown)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 65px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}
+.tag{display:inline-block;padding:7px 16px;border:1px solid var(--border);border-radius:30px;background:var(--light);color:var(--coffee);margin-bottom:20px}
+.hero h1{font:700 clamp(2.7rem,6vw,4.8rem)/1.15 "Playfair Display",serif;margin-bottom:18px}
+.hero h1 span{color:var(--tan)}
+.hero h3{color:var(--coffee);margin-bottom:15px}
+.hero p{color:var(--muted);margin-bottom:25px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:700;transition:.3s}
+.btn:hover{transform:translateY(-4px)}
+.primary{background:var(--brown);color:white}
+.outline{border:1px solid var(--coffee);color:var(--brown)}
+.photo-wrap{display:flex;justify-content:center;position:relative}
+.profile-photo{width:min(320px,75vw);aspect-ratio:1;border-radius:50%;padding:8px;border:2px solid var(--tan);background:var(--light);animation:float 5s ease-in-out infinite}
+.profile-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.photo-caption{position:absolute;bottom:5px;right:0;background:var(--brown);color:white;padding:8px 15px;border-radius:20px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.about,.internship,.projects{background:var(--light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-photo{width:100%;height:390px;object-fit:cover;border-radius:14px;border:7px solid var(--beige);box-shadow:0 12px 30px #4b30251a}
+.about h3{font:600 1.7rem "Playfair Display",serif;margin-bottom:12px}
+.about p{color:var(--muted);margin-bottom:12px}
+.education{padding:25px;background:var(--cream);border:1px solid var(--border);border-left:4px solid var(--tan);border-radius:10px;margin-top:20px}
+.education h3{font-size:1.3rem}
+.education p{color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill-card{text-align:center;padding:28px 15px;background:var(--light);border:1px solid var(--border);border-radius:12px;transition:.3s}
+.skill-card:hover{transform:translateY(-7px);border-color:var(--tan);box-shadow:0 12px 30px #4b30251a}
+.skill-icon{width:55px;height:55px;margin:0 auto 12px;display:grid;place-items:center;background:var(--beige);border-radius:15px;font-weight:700;color:var(--coffee)}
+.timeline{max-width:750px;margin:auto;border-left:2px solid var(--border);padding-left:28px}
+.timeline-card{position:relative;padding:25px;background:var(--cream);border:1px solid var(--border);border-radius:10px}
+.timeline-card:before{content:"";position:absolute;left:-37px;top:25px;width:13px;height:13px;background:var(--tan);border:4px solid var(--cream);border-radius:50%}
+.timeline-card p{color:var(--muted)}
+.status{display:inline-block;margin-top:12px;padding:5px 12px;background:#e5eddd;color:#557044;border-radius:20px;font-size:.8rem}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cert-card{background:var(--light);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.3s}
+.cert-card:hover{transform:translateY(-6px);box-shadow:0 12px 28px #4b30251a}
+.cert-image{height:210px;background:var(--beige);padding:10px;cursor:pointer}
+.cert-image img{width:100%;height:100%;object-fit:contain}
+.cert-info{padding:17px}
+.cert-info h3{font-size:1rem;margin-bottom:5px}
+.cert-info p{font-size:.85rem;color:var(--muted)}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project-card{padding:28px;background:var(--cream);border:1px solid var(--border);border-radius:12px;transition:.3s}
+.project-card:hover{transform:translateY(-5px)}
+.project-card p{color:var(--muted);margin-top:8px}
+.contact-box{max-width:650px;margin:auto;text-align:center;padding:35px;background:var(--light);border:1px solid var(--border);border-radius:12px}
+.contact-box p{color:var(--muted);margin:12px 0 20px}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="container">
+<a class="logo" href="#home">Hema<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#internship">Internship</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="tag">Welcome to my portfolio</span>
+<h1>M. <span>Hemadharshini</span></h1>
+<h3>Aspiring Data Analyst | Computer Science Engineering Student</h3>
+<p>Hello! I'm Hema, a second-year Computer Science Engineering student passionate about programming, Data Analytics and technology. I enjoy learning new concepts and developing my technical skills.</p>
+<div class="buttons">
+<a class="btn primary" href="#projects">Explore My Portfolio</a>
+<a class="btn outline" href="#contact">Contact Me</a>
+</div>
+</div>
+<div class="photo-wrap">
+<div class="profile-photo">
+<img src="portfolio_photos/profile.jpg.jpeg" alt="Hema profile photo">
+</div>
+<span class="photo-caption">Hello, I'm Hema</span>
+</div>
+</div>
+</section>
+
+<section class="section about" id="about">
+<div class="container">
+<div class="heading">
+<span>GET TO KNOW ME</span>
+<h2>About Me</h2>
+<p>My journey in computer science and technology.</p>
+</div>
+<div class="about-grid">
+<div>
+<img class="about-photo" src="portfolio_photos/about.jpg.jpeg" alt="About Hema">
+</div>
+<div>
+<h3>Passionate About Technology & Data</h3>
+<p>I'm M. Hemadharshini (Hema), a second-year B.E. Computer Science and Engineering student at Christ the King Engineering College.</p>
+<p>I am interested in Data Analytics, programming and technology. My career goal is to become a Data Analyst and develop my knowledge in data-driven problem solving.</p>
+<div class="education">
+<strong>EDUCATION</strong>
+<h3>B.E. Computer Science and Engineering</h3>
+<p>Christ the King Engineering College</p>
+<p>Currently studying 2nd Year</p>
+<p>Career Goal: Aspiring Data Analyst</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="skills">
+<div class="container">
+<div class="heading">
+<span>WHAT I WORK WITH</span>
+<h2>Technical Skills</h2>
+<p>Programming languages I am learning and developing my knowledge in.</p>
+</div>
+<div class="skills-grid">
+<div class="skill-card"><div class="skill-icon">Py</div><h3>Python</h3></div>
+<div class="skill-card"><div class="skill-icon">J</div><h3>Java</h3></div>
+<div class="skill-card"><div class="skill-icon">C</div><h3>C</h3></div>
+<div class="skill-card"><div class="skill-icon">C++</div><h3>C++</h3></div>
+</div>
+</div>
+</section>
+</main>
+<section class="section internship" id="internship">
+<div class="container">
+<div class="heading">
+<span>MY EXPERIENCE</span>
+<h2>Internship</h2>
+<p>Learning through practical experience.</p>
+</div>
+<div class="timeline">
+<div class="timeline-card">
+<h3>Python for Data Analytics</h3>
+<p><strong>LET'S GAMETECH Technology</strong></p>
+<p>Currently pursuing an internship focused on Python for Data Analytics and developing practical knowledge.</p>
+<span class="status">Currently Pursuing</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="certificates">
+<div class="container">
+<div class="heading">
+<span>MY ACHIEVEMENTS</span>
+<h2>Certificates</h2>
+<p>Workshops, quizzes and learning experiences.</p>
+</div>
+
+<div class="cert-grid">
+<div class="cert-card">
+<div class="cert-image"><img src="portfolio_photos/certificate-1.jpg.jpeg" alt="Aptus Technologies certificate"></div>
+<div class="cert-info"><h3>All India Career Summit</h3><p>Aptus Technologies – Participation</p></div>
+</div>
+
+<div class="cert-card">
+<div class="cert-image"><img src="portfolio_photos/certificate-2.jpg.jpeg" alt="Institute of Confidence certificate"></div>
+<div class="cert-info"><h3>Placement Training</h3><p>Institute of Confidence – Completion</p></div>
+</div>
+
+<div class="cert-card">
+<div class="cert-image"><img src="portfolio_photos/certificate-3.jpg.jpeg" alt="Bharatiya Manak quiz certificate"></div>
+<div class="cert-info"><h3>Bhartiya Manak, Bharat Ka Bharosa</h3><p>Bureau of Indian Standards & MyGov</p></div>
+</div>
+
+<div class="cert-card">
+<div class="cert-image"><img src="portfolio_photos/certificate-4.jpg.jpeg" alt="Bharatiya Gyan quiz certificate"></div>
+<div class="cert-info"><h3>Bharatiya Gyan Quiz</h3><p>Ministry of Education & MyGov – Arts & Aesthetics</p></div>
+</div>
+
+<div class="cert-card">
+<div class="cert-image"><img src="portfolio_photos/certificate-5.jpg.jpeg" alt="UI UX webinar certificate"></div>
+<div class="cert-info"><h3>UI/UX Webinar</h3><p>QAROO India Pvt. Ltd. – Participation</p></div>
+</div>
+
+<div class="cert-card">
+<div class="cert-image"><img src="portfolio_photos/certificate-6.jpg.jpeg" alt="IPR workshop certificate"></div>
+<div class="cert-info"><h3>Workshop on IPR in Incubation</h3><p>Allinnov Research and Development Pvt. Ltd.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section projects" id="projects">
+<div class="container">
+<div class="heading">
+<span>WHAT I'M BUILDING</span>
+<h2>My Projects</h2>
+<p>Project space for my upcoming work.</p>
+</div>
+<div class="project-grid">
+<div class="project-card">
+<h3>Data Analytics Project</h3>
+<p>Coming Soon – I plan to explore datasets and develop data analysis skills.</p>
+</div>
+<div class="project-card">
+<h3>Python Project</h3>
+<p>Coming Soon – A space for my upcoming Python programming projects.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+<div class="heading">
+<span>LET'S CONNECT</span>
+<h2>Contact Me</h2>
+<p>Feel free to reach out through email.</p>
+</div>
+<div class="contact-box">
+<h3>I'd love to hear from you!</h3>
+<p>Email: m.hemadharshini2008@gmail.com</p>
+<a class="btn primary" href="mailto:m.hemadharshini2008@gmail.com">Send Me an Email</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="text-align:center;padding:25px;background:#4b3025;color:#fffdf9">
+<p>© 2026 M. Hemadharshini | Designed with care.</p>
+<p>Aspiring Data Analyst</p>
+</footer>
+
+<button id="backTop" aria-label="Back to top" style="position:fixed;bottom:22px;right:22px;border:0;border-radius:50%;background:#4b3025;color:white;width:45px;height:45px;font-size:22px;cursor:pointer;display:none">↑</button>
+
+<div id="certificateModal" style="display:none;position:fixed;inset:0;background:#21150fe8;z-index:2000;align-items:center;justify-content:center;padding:20px">
+<button id="closeModal" aria-label="Close" style="position:absolute;top:20px;right:25px;background:none;border:0;color:white;font-size:35px;cursor:pointer">×</button>
+<img id="largeCertificate" src="" alt="Enlarged certificate" style="max-width:95%;max-height:85vh;object-fit:contain">
+</div>
+<script>
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+  menuToggle.textContent =
+    navLinks.classList.contains("show") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// Certificate image enlargement
+const modal = document.getElementById("certificateModal");
+const largeCertificate = document.getElementById("largeCertificate");
+const closeModal = document.getElementById("closeModal");
+
+document.querySelectorAll(".cert-image img").forEach(img => {
+  img.addEventListener("click", () => {
+    largeCertificate.src = img.src;
+    modal.style.display = "flex";
+  });
+});
+
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    modal.style.display = "none";
+  }
+});
+
+// Back to top
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Fade-in animation
+const revealItems = document.querySelectorAll(
+  ".section, .skill-card, .timeline-card, .cert-card, .project-card"
+);
+
+revealItems.forEach(item => item.classList.add("reveal"));
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealItems.forEach(item => observer.observe(item));
+</script>
+
+<style>
+.nav-links.show {
+  display: flex;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .photo-wrap {
+    grid-row: 1;
+  }
+
+  .about-photo {
+    height: 300px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .heading h2 {
+    font-size: 2rem;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-image {
+    height: 230px;
+  }
+}
+</style>
+
+</body>
+</html>
